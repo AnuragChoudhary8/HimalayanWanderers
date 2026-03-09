@@ -1,0 +1,2466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Himalayan Wanderers | Bespoke Travel Collections V2</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+        rel="stylesheet">
+    <!-- Core Animation Libraries -->
+    <script src="./vendors/gsap.min.js"></script>
+    <script src="./vendors/ScrollTrigger.min.js"></script>
+    <script src="./vendors/lenis.min.js"></script>
+    <script src="./vendors/lucide.min.js"></script>
+
+    <style>
+        :root {
+            /* Light Theme (Default) */
+            --bg-color: #FAFAFA;
+            --text-color: #111111;
+            --text-muted: #555555;
+            --border-color: rgba(0, 0, 0, 0.1);
+            --aurum-gold: #D4AF37;
+            --aurum-gold-muted: #B39535;
+            --regal-magenta: #BF2EF0;
+            --regal-magenta-muted: #9D24C7;
+            --accent-gradient: linear-gradient(135deg, var(--aurum-gold), var(--regal-magenta));
+            --navbar-bg: rgba(250, 250, 250, 0.82);
+            --black: #050505;
+            --white: #FAFAFA;
+            --hero-text: #111111;
+            --hero-text-muted: rgba(17, 17, 17, 0.6);
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-body: 'Inter', -apple-system, sans-serif;
+            --transition: 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        html[data-theme="dark"] {
+            /* Dark Theme Overrides */
+            --bg-color: #050505;
+            --text-color: #F8F8F8;
+            --text-muted: rgba(248, 248, 248, 0.6);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --regal-magenta: #E04BFF;
+            --accent-gradient: linear-gradient(135deg, var(--aurum-gold), var(--regal-magenta));
+            --navbar-bg: rgba(5, 5, 5, 0.82);
+            --black: #050505;
+            --white: #F8F8F8;
+            --hero-text: #F8F8F8;
+            --hero-text-muted: rgba(248, 248, 248, 0.6);
+        }
+
+        /* Lenis Smooth Scroll Setup */
+        html.lenis,
+        html.lenis body {
+            height: auto;
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+
+        .lenis.lenis-stopped {
+            overflow: hidden;
+        }
+
+        .lenis.lenis-scrolling iframe {
+            pointer-events: none;
+        }
+
+        /* Grainy Background Texture */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 9998;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            cursor: none;
+            /* Hide default cursor to use custom */
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            opacity: 0;
+            /* Hidden until preloader finishes */
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        /* CUSTOM CURSOR */
+        .cursor-dot,
+        .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--aurum-gold);
+        }
+
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            transition: width 0.3s ease, height 0.3s ease, background 0.3s ease;
+        }
+
+        .cursor-outline {
+            position: fixed;
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--aurum-gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+                height 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+                background 0.4s ease,
+                border-color 0.4s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .cursor-outline.cursor-view {
+            width: 80px;
+            height: 80px;
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--aurum-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cursor-outline.cursor-view::after {
+            content: "VIEW";
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            color: var(--aurum-gold);
+        }
+
+        .cursor-outline.cursor-drag {
+            width: 80px;
+            height: 80px;
+            background: rgba(191, 46, 240, 0.1);
+            border-color: var(--regal-magenta);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cursor-outline.cursor-drag::after {
+            content: "DRAG";
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            color: var(--regal-magenta);
+        }
+
+        /* PRELOADER */
+        .preloader {
+            position: fixed;
+            inset: 0;
+            background: var(--black);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .preloader-text {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--aurum-gold);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0% 100%);
+            /* hidden initially */
+        }
+
+        .progress-bar {
+            width: 200px;
+            height: 1px;
+            background: var(--charcoal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0%;
+            background: var(--aurum-gold);
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: var(--font-display);
+            font-weight: 400;
+            color: var(--white);
+        }
+
+        .text-reveal {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+        }
+
+        /* GSAP setup */
+        .line-wrapper {
+            overflow: hidden;
+            display: block;
+        }
+
+        .line-inner {
+            display: block;
+            transform: translateY(110%);
+        }
+
+        .char {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 4vw;
+        }
+
+        .section {
+            padding: 150px 0;
+        }
+
+        /* BUTTONS */
+        .magnetic-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 40px;
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            border: 1px solid var(--aurum-gold);
+            color: var(--aurum-gold);
+            border-radius: 40px;
+            /* pill shape is more modern */
+            background: transparent;
+            position: relative;
+            overflow: hidden;
+            transition: color 0.4s ease;
+        }
+
+        .magnetic-btn::before {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--aurum-gold);
+            transition: top 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            z-index: -1;
+            border-radius: 50% 50% 0 0;
+        }
+
+        .magnetic-btn:hover {
+            color: var(--black);
+        }
+
+        .magnetic-btn:hover::before {
+            top: 0;
+            border-radius: 0;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            padding: 0 4vw;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 99999;
+            background: var(--navbar-bg);
+            backdrop-filter: blur(15px) saturate(180%);
+            -webkit-backdrop-filter: blur(15px) saturate(180%);
+            border-bottom: 0.5px solid var(--border-color);
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease, opacity 0.4s ease;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+            pointer-events: auto;
+        }
+
+        .navbar.nav-hidden {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        [data-theme="dark"] .navbar {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-logo {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--aurum-gold);
+            text-decoration: none;
+            letter-spacing: 0.2em;
+            transition: var(--transition);
+        }
+
+        .nav-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            font-weight: 500;
+            transition: var(--transition);
+            opacity: 0.7;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+            color: var(--aurum-gold);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--aurum-gold);
+            transition: width 0.4s var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            cursor: none; 
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            margin-left: 10px;
+            opacity: 0.7;
+        }
+
+        .theme-toggle:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        /* REVEAL ANIMATIONS */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .reveal-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* DYNAMIC THEME ICONS */
+        .theme-toggle .sun-icon {
+            display: block;
+        }
+
+        .theme-toggle .moon-icon {
+            display: none;
+        }
+
+        [data-theme="dark"] .theme-toggle .sun-icon {
+            display: none;
+        }
+
+        [data-theme="dark"] .theme-toggle .moon-icon {
+            display: block;
+        }
+
+        .zr-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+        }
+
+        /* ANIMATED MARQUEE HERO */
+        .animated-marquee-hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            background-color: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 1rem;
+            color: var(--text-color);
+        }
+
+        .amh-content {
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .amh-tagline {
+            margin-bottom: 1rem;
+            display: inline-block;
+            border-radius: 9999px;
+            border: 1px solid var(--border-color);
+            background-color: rgba(212, 175, 55, 0.1); /* Fixed rgba error */
+            padding: 0.375rem 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--aurum-gold);
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .amh-title {
+            font-family: var(--font-display);
+            font-size: clamp(3.5rem, 8vw, 6.5rem);
+            font-weight: 400;
+            letter-spacing: -0.04em;
+            color: var(--text-color);
+            line-height: 0.95;
+            margin-bottom: 1.5rem;
+        }
+
+        .amh-title-word {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .amh-description {
+            margin-top: 1.5rem;
+            max-width: 36rem;
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--text-muted);
+            opacity: 0;
+            transform: translateY(10px);
+            line-height: 1.6;
+        }
+
+        .amh-btn-wrapper {
+            margin-top: 3rem;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        /* Magnetic button logic handles amh-action-btn styling */
+
+        .amh-marquee-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 33.333%;
+            -webkit-mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+            mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        @media (min-width: 768px) {
+            .amh-marquee-container {
+                height: 40%;
+            }
+        }
+
+        .amh-marquee-track {
+            display: flex;
+            gap: 1rem;
+            width: max-content;
+            animation: marquee 40s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .amh-marquee-item {
+            position: relative;
+            aspect-ratio: 3/4;
+            height: 12rem;
+            flex-shrink: 0;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        @media (min-width: 768px) {
+            .amh-marquee-item {
+                height: 16rem;
+            }
+        }
+
+        .amh-marquee-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+
+        .parallax-section {
+            position: relative;
+            z-index: 10;
+            padding: 250px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 120px;
+            align-items: center;
+            background: var(--bg-color); /* Theme aware */
+            overflow: hidden;
+            transition: background-color 0.4s ease;
+        }
+
+        .parallax-section-watermark {
+            position: absolute;
+            top: 50%;
+            right: -5%;
+            transform: translateY(-50%);
+            font-size: 25vw;
+            font-weight: 900;
+            color: rgba(0, 0, 0, 0.03);
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: -1;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .parallax-img-container {
+            width: 100%;
+            height: 85vh;
+            overflow: hidden;
+            position: relative;
+            border-radius: 8px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .parallax-img {
+            position: absolute;
+            top: -20%;
+            width: 100%;
+            height: 140%;
+            object-fit: cover;
+        }
+
+        .marker-line {
+            width: 40px;
+            height: 1px;
+            background: var(--aurum-gold);
+            margin-bottom: 2rem;
+            display: block;
+        }
+
+        .section-number {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            color: var(--aurum-gold);
+            margin-bottom: 20px;
+            display: block;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .parallax-text h2 {
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            line-height: 0.95;
+            margin-bottom: 40px;
+            letter-spacing: -0.03em;
+            font-weight: 700;
+        }
+
+        .parallax-text p {
+            font-size: 1.25rem;
+            color: var(--text-muted); /* Theme aware */
+            line-height: 1.8;
+            margin-bottom: 60px;
+            max-width: 500px;
+            font-weight: 300;
+        }
+
+        /* COLLECTIONS GALLERY (Bento Edition) */
+        .collections {
+            position: relative;
+            z-index: 20;
+            background: var(--bg-color); /* Theme aware */
+            padding: 150px 0;
+            overflow: visible;
+            transition: background-color 0.4s ease;
+        }
+
+        .collections-header {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 4vw;
+            margin-bottom: 5vh;
+            width: 100%;
+        }
+
+        .collections-title {
+            font-size: clamp(2.5rem, 4vw, 4rem);
+        }
+
+
+        /* BENTO LUXURY GRID V2 */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 30px; /* Replaced hairline with large floating gaps */
+            margin: 50px 0;
+        }
+
+        .bento-item {
+            background: var(--bg-color); /* Theme aware */
+            border: 1px solid var(--border-color); /* Theme aware */
+            border-radius: 32px;
+            position: relative;
+            padding: 60px 50px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+            will-change: transform;
+        }
+
+        [data-theme="dark"] .bento-item {
+            background: var(--bg-color);
+            border-color: var(--border-color);
+        }
+
+        .bento-item::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 32px;
+            box-shadow: inset 0 0 0 1px var(--aurum-gold);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .bento-item:hover::after {
+            opacity: 0.5; /* Glowing inner border ring on hover */
+        }
+
+        .bento-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+        }
+
+        .bento-span-8 { grid-column: span 8; }
+        .bento-span-4 { grid-column: span 4; }
+        .bento-span-6 { grid-column: span 6; }
+        .bento-span-3 { grid-column: span 3; }
+
+        .bento-h-2 { grid-row: span 2; min-height: 650px; }
+        .bento-h-1 { grid-row: span 1; min-height: 400px; }
+
+        @media (max-width: 900px) {
+            .bento-grid {
+                display: flex;
+                flex-direction: column;
+            }
+        }
+
+        .gallery-card-glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(178, 148, 94, 0.2), transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 1;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.4s ease;
+            filter: blur(40px);
+        }
+
+        .gallery-item:hover .gallery-card-glow {
+            opacity: 1;
+        }
+
+        .gallery-img-wrap {
+            width: 100%;
+            height: 50vh;
+            /* Use relative height for perfect fit */
+            min-height: 400px;
+            max-height: 550px;
+            overflow: hidden;
+            position: relative;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.12);
+        }
+
+        .gallery-img-wrap {
+            transform: perspective(1000px) rotateX(0deg) rotateY(0deg);
+            transition: transform 0.5s ease;
+            transform-style: preserve-3d;
+        }
+
+        /* THE VOYAGE PROCESS SECTION */
+        .voyage-process {
+            padding: 20vh 0;
+            background: var(--bg-color);
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 80px;
+        }
+
+        .process-step {
+            position: relative;
+            padding: 50px 40px;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            overflow: hidden;
+        }
+
+        .process-step::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent-gradient);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .process-step:hover::before {
+            transform: scaleX(1);
+        }
+
+        .process-step:hover {
+            border-color: transparent;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+            transform: translateY(-15px);
+        }
+
+        .step-num {
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            font-family: var(--font-display);
+            font-size: 15rem; /* MASSIVE Typography */
+            color: var(--border-color);
+            opacity: 0.15;
+            transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            font-weight: 500;
+            line-height: 1;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .bento-item:hover .step-num {
+            opacity: 0.3;
+            color: var(--aurum-gold);
+            transform: scale(1.05) translate(-10px, 10px);
+        }
+
+        .step-title {
+            position: relative;
+            z-index: 2;
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .step-desc {
+            position: relative;
+            z-index: 2;
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-size: 1.1rem;
+            max-width: 80%;
+        }
+
+        /* CLIENT VOICES TESTIMONIALS */
+        .client-voices {
+            padding: 15vh 0;
+            background: var(--bg-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .testimonial-card {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .testimonial-quote {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            line-height: 1.2;
+            margin-bottom: 40px;
+            font-style: italic;
+            color: var(--text-color);
+        }
+
+        .testimonial-author {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .author-name {
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            color: var(--aurum-gold);
+        }
+
+        .author-title {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .gallery-card-glow {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(191, 46, 240, 0.25) 0%, rgba(212, 175, 55, 0.25) 20%, transparent 60%);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.5s ease;
+            z-index: 3;
+            filter: blur(50px);
+            mix-blend-mode: screen;
+        }
+
+        .gallery-info {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent 70%);
+            margin: -60px -50px;
+            padding: 60px 50px;
+        }
+
+        .gallery-name {
+            font-size: clamp(2rem, 3vw, 3rem);
+            font-family: var(--font-display);
+            color: #ffffff;
+            margin-bottom: 5px;
+            transform: translateY(20px);
+            opacity: 0.9;
+            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        
+        .bento-item:hover .gallery-name {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .gallery-meta {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            color: var(--aurum-gold);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1) 0.1s;
+        }
+
+        .bento-item:hover .gallery-meta {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .gallery-price {
+            font-size: 1rem;
+            font-weight: 300;
+            color: rgba(255,255,255,0.7);
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1) 0.1s;
+        }
+        
+        .bento-item:hover .gallery-price {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* ZOOM REVEAL SECTION */
+        .zoom-reveal {
+            position: relative;
+            height: 250vh;
+            background: #000;
+        }
+
+        .zoom-reveal-sticky {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Main image wrapper — starts scaled UP, zooms OUT */
+        .zr-img-wrap {
+            position: absolute;
+            inset: 0;
+            will-change: transform;
+            transform-origin: center center;
+        }
+
+        .zr-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Rich dark overlay for text readability */
+        .zr-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom,
+                    rgba(0, 0, 0, 0.55) 0%,
+                    rgba(0, 0, 0, 0.1) 40%,
+                    rgba(0, 0, 0, 0.1) 60%,
+                    rgba(0, 0, 0, 0.70) 100%);
+            z-index: 2;
+        }
+
+        /* Center text content */
+        .zr-content {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            pointer-events: none;
+        }
+
+        .zr-eyebrow {
+            font-size: 0.7rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--aurum-gold);
+            margin-bottom: 1.5rem;
+            opacity: 0;
+        }
+
+        .zr-title {
+            font-size: clamp(3.5rem, 7vw, 8rem);
+            font-family: var(--font-display);
+            font-weight: 400;
+            line-height: 0.9;
+            letter-spacing: -0.03em;
+            color: #ffffff;
+            opacity: 0;
+            margin-bottom: 2rem;
+        }
+
+        .zr-title em {
+            font-style: italic;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .zr-subtitle {
+            font-size: 0.85rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.6);
+            opacity: 0;
+        }
+
+        /* Bottom info strip */
+        .zr-bottom-strip {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 15;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding: 3rem 5vw;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+            color: #fff;
+        }
+
+        .zr-stat {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .zr-stat-num {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            line-height: 1;
+            font-weight: 400;
+        }
+
+        .zr-stat-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .zr-scroll-hint {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .zr-scroll-line {
+            width: 40px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Corner decorations */
+        .zr-corner {
+            position: absolute;
+            z-index: 5;
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        .zr-corner.tl {
+            top: 6rem;
+            left: 5vw;
+        }
+
+        .zr-corner.tr {
+            top: 6rem;
+            right: 5vw;
+            text-align: right;
+        }
+
+        .zr-corner::before {
+            content: '';
+            display: block;
+            width: 20px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.3);
+            margin-bottom: 8px;
+        }
+
+        .zr-corner.tr::before {
+            margin-left: auto;
+        }
+
+        /* ── ZOOM PARALLAX MOSAIC — faithful React ZoomParallax port ── */
+        .zp-mosaic {
+            position: relative;
+            height: 300vh;
+            background: #000;
+        }
+
+        .zp-mosaic-sticky {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow: hidden;
+            background: #050505;
+        }
+
+        /* Each layer = full viewport, flex centered. Scale is applied to THIS element */
+        .zpm-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform-origin: center center;
+            will-change: transform;
+        }
+
+        /* Inner image box — default (center image, index 0) */
+        .zpm-inner {
+            position: relative;
+            width: 25vw;
+            height: 25vh;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .zpm-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Position overrides for surrounding images (matches React component exactly) */
+        /* Layer 1: flex + offset  */
+        #zpm-l1 .zpm-inner {
+            top: -30vh;
+            left: 5vw;
+            width: 35vw;
+            height: 30vh;
+        }
+
+        /* Layer 2 */
+        #zpm-l2 .zpm-inner {
+            top: -10vh;
+            left: -25vw;
+            width: 20vw;
+            height: 45vh;
+        }
+
+        /* Layer 3 */
+        #zpm-l3 .zpm-inner {
+            left: 27.5vw;
+            width: 25vw;
+            height: 25vh;
+        }
+
+        /* Layer 4 */
+        #zpm-l4 .zpm-inner {
+            top: 27.5vh;
+            left: 5vw;
+            width: 20vw;
+            height: 25vh;
+        }
+
+        /* Layer 5 */
+        #zpm-l5 .zpm-inner {
+            top: 27.5vh;
+            left: -22.5vw;
+            width: 30vw;
+            height: 25vh;
+        }
+
+        /* Layer 6 */
+        #zpm-l6 .zpm-inner {
+            top: 22.5vh;
+            left: 25vw;
+            width: 15vw;
+            height: 15vh;
+        }
+
+        /* Section label (fades away quickly as zoom starts) */
+        .zpm-header {
+            position: absolute;
+            top: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .zpm-header-label {
+            font-size: 0.65rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .zpm-header-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3vw, 2.8rem);
+            font-weight: 400;
+            color: #fff;
+            letter-spacing: -0.02em;
+            margin-top: 0.4rem;
+        }
+
+        .zpm-footer {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.3);
+            pointer-events: none;
+        }
+
+        .zpm-line {
+            width: 35px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+
+        /* FOOTER */
+        .footer {
+            background-color: var(--bg-color);
+            padding: 15vh 0 5vh;
+            border-top: 1px solid var(--border-color);
+            margin-top: 100px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+
+        .footer-logo {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--aurum-gold);
+        }
+
+        .footer-tagline {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 30px;
+            max-width: 300px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-color);
+            transition: all 0.4s ease;
+        }
+
+        .social-link:hover {
+            border-color: var(--aurum-gold);
+            color: var(--aurum-gold);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            color: var(--text-muted);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            font-size: 1rem;
+            color: var(--text-color);
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--aurum-gold);
+        }
+
+        .newsletter-desc {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border-color);
+            padding: 12px 0;
+            color: var(--text-color);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            transition: border-color 0.4s ease;
+            outline: none;
+        }
+
+        .newsletter-input:focus {
+            border-color: var(--aurum-gold);
+        }
+
+        .newsletter-btn {
+            background: none;
+            border: none;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--aurum-gold);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 40px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .footer-legal-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-legal-links a:hover {
+            color: var(--text-color);
+        }
+
+        @media (max-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="preloader-text">Himalayan Wanderers</div>
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-logo interactive magnetic-link">HW</div>
+        <div class="nav-links">
+            <a href="#" class="interactive magnetic-link">Collections</a>
+            <a href="#" class="interactive magnetic-link">Heritage</a>
+            <a href="#" class="interactive magnetic-link">Concierge</a>
+            <button class="theme-toggle interactive" id="theme-btn">
+                <i data-lucide="sun" class="sun-icon"></i>
+                <i data-lucide="moon" class="moon-icon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- ANIMATED MARQUEE HERO -->
+        <section class="animated-marquee-hero">
+            <div class="amh-content text-center">
+                <!-- Tagline -->
+                <div class="amh-tagline">
+                    Join over 10,000 adventurous wanderers
+                </div>
+
+                <!-- Main Title -->
+                <h1 class="amh-title">
+                    <span class="amh-title-word">Engage</span>
+                    <span class="amh-title-word">Your</span>
+                    <span class="amh-title-word">Spirit</span><br/>
+                    <span class="amh-title-word">with</span>
+                    <span class="amh-title-word">Stunning</span>
+                    <span class="amh-title-word">Treks</span>
+                </h1>
+
+                <!-- Description -->
+                <p class="amh-description">
+                    Boost Your Soul with High-Impact Expeditions from our expert climbing guides. Our team is ready to propel your journey forward.
+                </p>
+
+                <!-- Call to Action Button -->
+                <div class="amh-btn-wrapper">
+                    <button class="magnetic-btn interactive">
+                        Begin Your Voyage
+                    </button>
+                </div>
+            </div>
+
+            <!-- Animated Image Marquee -->
+            <div class="amh-marquee-container">
+                <div class="amh-marquee-track" id="amh-track">
+                    <!-- Images generated by JS -->
+                </div>
+            </div>
+        </section>
+
+
+
+
+
+        <!-- Image Mask Reveal Section -->
+        <section class="section parallax-section container reveal-up">
+            <div class="parallax-section-watermark">HERITAGE</div>
+            <div class="parallax-text">
+                <span class="section-number scroll-reveal">01 — EXPERIENCE</span>
+                <span class="marker-line scroll-reveal"></span>
+                <h2 class="scroll-reveal">Access the<br /><span style="color: var(--aurum-gold);">Inaccessible</span>
+                </h2>
+                <p class="scroll-reveal" style="transition-delay: 0.1s;">Travel should be a deep immersion into the
+                    world's most exquisite cultures and landscapes, curated specifically for your discerning tastes.</p>
+                <div class="scroll-reveal" style="transition-delay: 0.2s;">
+                    <button class="magnetic-btn interactive">Discover Our Heritage</button>
+                </div>
+            </div>
+            <div class="parallax-img-container img-reveal">
+                <img src="https://images.unsplash.com/photo-1505506493753-18244f07a10b?q=80&w=1200&auto=format&fit=crop"
+                    alt="Starry Himalayan Peaks" class="parallax-img">
+            </div>
+        </section>
+
+        <section class="zp-mosaic">
+            <div class="zp-mosaic-sticky">
+
+                <!-- Section header — fades as zoom begins -->
+                <div class="zpm-header">
+                    <p class="zpm-header-label">Himalayan Gallery</p>
+                    <h2 class="zpm-header-title">The World Above</h2>
+                </div>
+
+                <!-- Layer 0: CENTER — scale 1→4 (Integrated Zoom Reveal) -->
+                <div class="zpm-layer" id="zpm-l0">
+                    <div class="zpm-inner zpm-integrated-reveal" style="overflow:visible;">
+                        <!-- Scaled down container that perfectly mirrors a 100vw x 100vh screen, shrunk down by 4x to fit exactly 25vw x 25vh -->
+                        <div style="position:absolute; top:50%; left:50%; width:100vw; height:100vh; transform:translate(-50%, -50%) scale(0.25); transform-origin:center; overflow:hidden;">
+                            <img src="https://images.unsplash.com/photo-1519904981063-b0cf448d479e?q=95&w=2560&fit=crop" style="width: 100%; height: 100%; object-fit: cover;"
+                                alt="Ama Dablam — Nepal Himalayas">
+                            
+                            <!-- Dark gradient overlay -->
+                            <div class="zr-overlay"></div>
+
+                            <!-- Corner labels -->
+                            <div class="zr-corner tl zr-reveal">Ama Dablam<br>Nepal, 6,812m</div>
+                            <div class="zr-corner tr zr-reveal">Est. 2012<br>Himalayan Wanderers</div>
+
+                            <!-- Central text -->
+                            <div class="zr-content">
+                                <p class="zr-eyebrow zr-reveal">A World Above The Clouds</p>
+                                <h2 class="zr-title zr-reveal">Where the <em>Earth</em><br>Meets the Sky</h2>
+                                <p class="zr-subtitle zr-reveal">Scroll to behold</p>
+                            </div>
+
+                            <!-- Bottom stat strip -->
+                            <div class="zr-bottom-strip zr-reveal">
+                                <div class="zr-stat">
+                                    <span class="zr-stat-num">8,848<span style="font-size:1rem">m</span></span>
+                                    <span class="zr-stat-label">Everest Base Camp</span>
+                                </div>
+                                <div class="zr-scroll-hint">
+                                    <div class="zr-scroll-line"></div>
+                                    <span>Scroll</span>
+                                    <div class="zr-scroll-line"></div>
+                                </div>
+                                <div class="zr-stat" style="text-align:right">
+                                    <span class="zr-stat-num">200+</span>
+                                    <span class="zr-stat-label">Curated Expeditions</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Layer 1: Top-right area — scale 1→3 -->
+                <div class="zpm-layer" id="zpm-l1">
+                    <div class="zpm-inner">
+                        <img src="https://images.unsplash.com/photo-1547234935-80c7145ec969?q=85&w=1280&fit=crop"
+                            alt="Snow-capped Himalayan Peaks">
+                    </div>
+                </div>
+
+                <!-- Layer 2: Left side tall — scale 1→3.5 -->
+                <div class="zpm-layer" id="zpm-l2">
+                    <div class="zpm-inner">
+                        <img src="https://images.unsplash.com/photo-1516912481808-3406841bd33c?q=85&w=800&fit=crop"
+                            alt="Winter Mountain Pass">
+                    </div>
+                </div>
+
+                <!-- Layer 3: Right side — scale 1→3 -->
+                <div class="zpm-layer" id="zpm-l3">
+                    <div class="zpm-inner">
+                        <img src="https://images.unsplash.com/photo-1574185741308-e6d168e4be86?q=85&w=1280&fit=crop"
+                            alt="Himalayan Monastery Valley">
+                    </div>
+                </div>
+
+                <!-- Layer 4: Bottom-right — scale 1→3.5 -->
+                <div class="zpm-layer" id="zpm-l4">
+                    <div class="zpm-inner">
+                        <img src="https://images.unsplash.com/photo-1522163182402-834f871fd851?q=85&w=1280&fit=crop"
+                            alt="Mountain Lake Reflection">
+                    </div>
+                </div>
+
+                <!-- Layer 5: Bottom-left wide — scale 1→4 -->
+                <div class="zpm-layer" id="zpm-l5">
+                    <div class="zpm-inner">
+                        <img src="https://images.unsplash.com/photo-1486911278844-a81c5267e227?q=85&w=1600&fit=crop"
+                            alt="Himalayan Ridge at Sunrise">
+                    </div>
+                </div>
+
+                <!-- Layer 6: Small corner — scale 1→5 -->
+                <div class="zpm-layer" id="zpm-l6">
+                    <div class="zpm-inner">
+                        <img src="https://images.unsplash.com/photo-1591474200742-8e512e6f98f8?q=85&w=800&fit=crop"
+                            alt="Himalayan Prayer Flags">
+                    </div>
+                </div>
+
+                <!-- Scroll hint -->
+                <div class="zpm-footer">
+                    <div class="zpm-line"></div>
+                    <span>Scroll to Explore</span>
+                    <div class="zpm-line"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Voyage Cycle (Bento Overhaul) -->
+        <section class="voyage-process container">
+            <div class="reveal-up">
+                <span class="section-number">01 — OUR METHOD</span>
+                <h2 style="font-size: clamp(3rem, 6vw, 5rem); margin-bottom: 20px;">The <span
+                        style="background: var(--accent-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;">Voyage</span>
+                    Cycle</h2>
+            </div>
+
+            <div class="bento-grid reveal-up">
+                <div class="bento-item bento-span-8 bento-h-1">
+                    <div class="step-num">01</div>
+                    <h3 class="step-title">The Consultation</h3>
+                    <p class="step-desc">A deep discovery session to uncover your travel psyche. We don't just ask where
+                        you want to go; we ask who you want to become.</p>
+                </div>
+                <div class="bento-item bento-span-4 bento-h-2">
+                    <div class="step-num">02</div>
+                    <h3 class="step-title" style="color: var(--aurum-gold);">Exclusive Curation</h3>
+                    <p class="step-desc">Access to hidden valleys and private estates unavailable to the public.</p>
+                    <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=800" alt="Mountain"
+                        style="margin-top: 30px; border-radius: 4px; opacity: 0.6;">
+                </div>
+                <div class="bento-item bento-span-4 bento-h-1">
+                    <div class="step-num">03</div>
+                    <h3 class="step-title">Precision Execution</h3>
+                    <p class="step-desc">Led by elite high-altitude guides.</p>
+                </div>
+                <div class="bento-item bento-span-4 bento-h-1"
+                    style="background: var(--accent-gradient); color: white;">
+                    <h3 class="step-title" style="margin-bottom: 10px;">God-Tier Status</h3>
+                    <p style="font-size: 0.8rem; opacity: 0.9;">Your experience is curated by the world's most awarded
+                        expedition team.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Signature Collections (Bento Overhaul) -->
+        <section class="collections container">
+            <div class="collections-header reveal-up">
+                <h2 class="collections-title">Signature Collections</h2>
+            </div>
+
+            <div class="bento-grid reveal-up">
+                <div class="bento-item bento-span-6 bento-h-2 interactive">
+                    <div class="gallery-card-glow"></div>
+                    <img src="https://images.unsplash.com/photo-1589182337358-2cb63099350c?q=80&w=800" alt="Ladakh"
+                        class="gallery-img" style="position: absolute; inset: 0; opacity: 0.4;">
+                    <div class="gallery-info">
+                        <div class="gallery-meta">Ladakh, India</div>
+                        <h3 class="gallery-name">Khardung La Sunset</h3>
+                        <div class="gallery-price">From $7,200</div>
+                    </div>
+                </div>
+                <div class="bento-item bento-span-6 bento-h-1 interactive">
+                    <div class="gallery-card-glow"></div>
+                    <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?q=80&w=1200" alt="Everest"
+                        class="gallery-img" style="position: absolute; inset: 0; opacity: 0.3;">
+                    <div class="gallery-info">
+                        <div class="gallery-meta">Solu-Khumbu, Nepal</div>
+                        <h3 class="gallery-name" style="font-size: 1.5rem;">Everest Base Camp</h3>
+                        <div class="gallery-price">From $12,500</div>
+                    </div>
+                </div>
+                <div class="bento-item bento-span-3 bento-h-1 interactive">
+                    <div class="gallery-card-glow"></div>
+                    <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=800" alt="Lidder"
+                        class="gallery-img" style="position: absolute; inset: 0; opacity: 0.3;">
+                    <div class="gallery-info">
+                        <div class="gallery-meta">Kashmir</div>
+                        <h3 class="gallery-name" style="font-size: 1.2rem;">Lidder Valley</h3>
+                        <div class="gallery-price">From $4,100</div>
+                    </div>
+                </div>
+                <div class="bento-item bento-span-3 bento-h-1 interactive">
+                    <div class="gallery-card-glow"></div>
+                    <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?q=80&w=800" alt="Chadar"
+                        class="gallery-img" style="position: absolute; inset: 0; opacity: 0.3;">
+                    <div class="gallery-info">
+                        <div class="gallery-meta">Zanskar</div>
+                        <h3 class="gallery-name" style="font-size: 1.2rem;">Chadar Trek</h3>
+                        <div class="gallery-price">From $6,400</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Client Voices (Testimonials) -->
+        <section class="client-voices container">
+            <div class="testimonial-card reveal-up">
+                <i data-lucide="quote" style="color: var(--regal-magenta); margin-bottom: 30px;" size="48"></i>
+                <p class="testimonial-quote">"Himalayan Wanderers didn't just plan a trek; they orchestrated a
+                    life-altering experience. The level of bespoke detail was beyond anything we've encountered in three
+                    decades of luxury travel."</p>
+                <div class="testimonial-author">
+                    <span class="author-name">Elizabeth Montgomery</span>
+                    <span class="author-title">Global Explorer & Philanthropist</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Full-Fledge Cinematic Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col reveal-up">
+                        <div class="footer-logo">HW</div>
+                        <p class="footer-tagline">Curating the world's most exquisite journeys into the infinite
+                            Himalayan frontier.</p>
+                        <div class="footer-socials">
+                            <a href="#" class="social-link interactive magnetic-btn"><i data-lucide="instagram"
+                                    size="18"></i></a>
+                            <a href="#" class="social-link interactive magnetic-btn"><i data-lucide="twitter"
+                                    size="18"></i></a>
+                            <a href="#" class="social-link interactive magnetic-btn"><i data-lucide="linkedin"
+                                    size="18"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="footer-col reveal-up" style="transition-delay: 0.1s;">
+                        <h4>Collections</h4>
+                        <ul class="footer-links">
+                            <li><a href="#" class="interactive">Signature Peaks</a></li>
+                            <li><a href="#" class="interactive">Cultural Immersion</a></li>
+                            <li><a href="#" class="interactive">Bespoke Expeditions</a></li>
+                            <li><a href="#" class="interactive">Sustainable Travels</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col reveal-up" style="transition-delay: 0.2s;">
+                        <h4>Company</h4>
+                        <ul class="footer-links">
+                            <li><a href="#" class="interactive">Our Heritage</a></li>
+                            <li><a href="#" class="interactive">Safety Protocols</a></li>
+                            <li><a href="#" class="interactive">Contact Us</a></li>
+                            <li><a href="#" class="interactive">Concierge Services</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col reveal-up" style="transition-delay: 0.3s;">
+                        <h4>Newsletter</h4>
+                        <p class="newsletter-desc">Subscribe to receive exclusive collection drops and voyage journals.
+                        </p>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Email Address" class="newsletter-input">
+                            <button type="submit" class="newsletter-btn interactive magnetic-btn">Join <i
+                                    data-lucide="arrow-right" size="14"></i></button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <div class="copyright">© 2026 Himalayan Wanderers. All rights reserved.</div>
+                    <div class="footer-legal-links">
+                        <a href="#" class="interactive">Privacy Policy</a>
+                        <a href="#" class="interactive">Terms of Service</a>
+                        <a href="#" class="interactive">Sustainability Pact</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // --- Theme Toggle ---
+        const themeBtn = document.getElementById('theme-btn');
+        const updateTheme = (theme) => {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            // Re-initialize icons if necessary
+            if (window.lucide) lucide.createIcons();
+        };
+
+        let currentTheme = localStorage.getItem('theme') || 'light';
+        updateTheme(currentTheme);
+
+        if (themeBtn) {
+            themeBtn.addEventListener('click', () => {
+                currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+                updateTheme(currentTheme);
+            });
+        }
+
+        // --- Dynamic Navbar ---
+        let lastScrollY = window.scrollY;
+        const navbar = document.querySelector('.navbar');
+
+        window.addEventListener('scroll', () => {
+            const currentScrollY = window.scrollY;
+            if (currentScrollY > lastScrollY && currentScrollY > 150) {
+                navbar.classList.add('nav-hidden');
+            } else {
+                navbar.classList.remove('nav-hidden');
+            }
+            lastScrollY = currentScrollY;
+        });
+
+        // --- Custom Cursor ---
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        const interactives = document.querySelectorAll('.interactive');
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            // Dot instantly follows
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+
+            // Outline smoothly follows
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: 'forwards' });
+
+            // SILK MESH & HORIZON REACTION
+            const xPercent = (posX / window.innerWidth) - 0.5;
+            const yPercent = (posY / window.innerHeight) - 0.5;
+
+            gsap.to('#blob-1', {
+                x: xPercent * 100,
+                y: yPercent * 100,
+                duration: 2,
+                ease: 'power2.out'
+            });
+            gsap.to('#blob-2', {
+                x: -xPercent * 150,
+                y: -yPercent * 150,
+                duration: 2.5,
+                ease: 'power2.out'
+            });
+        });
+
+        // Hover effect for interactive elements
+        interactives.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                document.body.classList.add('cursor-hover');
+                if (el.classList.contains('bento-item') || el.closest('.parallax-img-container')) {
+                    cursorOutline.classList.add('cursor-view');
+                }
+                if (el.classList.contains('gallery-wrapper')) {
+                    cursorOutline.classList.add('cursor-drag');
+                }
+            });
+            el.addEventListener('mouseleave', () => {
+                document.body.classList.remove('cursor-hover');
+                cursorOutline.classList.remove('cursor-view', 'cursor-drag');
+            });
+        });
+
+        // --- Magnetic Buttons ---
+        const magneticBtns = document.querySelectorAll('.magnetic-btn');
+        magneticBtns.forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+
+                gsap.to(btn, { x: x * 0.4, y: y * 0.4, duration: 0.5, ease: 'power2.out' });
+            });
+            btn.addEventListener('mouseleave', () => {
+                gsap.to(btn, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1, 0.3)' });
+            });
+        });
+
+        const magneticLinks = document.querySelectorAll('.magnetic-link');
+        magneticLinks.forEach(link => {
+            link.addEventListener('mousemove', (e) => {
+                const rect = link.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                gsap.to(link, { x: x * 0.3, y: y * 0.3, duration: 0.4, ease: 'power2.out' });
+            });
+            link.addEventListener('mouseleave', () => {
+                gsap.to(link, { x: 0, y: 0, duration: 0.4, ease: 'power2.out' });
+            });
+        });
+
+        // --- Lenis Smooth Scroll ---
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smooth: true
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // --- God-Tier Revelas (Staggered) ---
+        const bentoItems = document.querySelectorAll('.bento-item');
+        bentoItems.forEach(item => {
+            if (!item) return;
+            gsap.from(item, {
+                opacity: 0, y: 30, duration: 1, ease: 'power3.out',
+                scrollTrigger: { trigger: item, start: 'top 90%' }
+            });
+        });
+
+        // --- ZOOM PARALLAX MOSAIC — faithful port of React ZoomParallax ---
+        // Matches: scale4=1→4, scale5=1→5, scale6=1→6, scale8=1→8, scale9=1→9
+        // Each layer is full-viewport; scale applied to wrapper, not inner img
+        const zpmSection = document.querySelector('.zp-mosaic');
+        const zpmLayers = document.querySelectorAll('.zpm-layer');
+        const zpmMeta = document.querySelectorAll('.zpm-header, .zpm-footer');
+        // Scale ceiling for each layer [0..6] — mirrors React scale4/5/6/5/6/8/9
+        const ZPM_SCALES = [4, 5, 6, 5, 6, 8, 9];
+
+        if (zpmSection && zpmLayers.length) {
+            // Hard-reset all layers to scale(1) before ScrollTrigger fires
+            zpmLayers.forEach(l => {
+                l.style.transform = 'scale(1)';
+                l.style.transformOrigin = 'center center';
+            });
+            zpmMeta.forEach(el => el.style.opacity = '1');
+
+            ScrollTrigger.create({
+                trigger: zpmSection,
+                start: 'top top',
+                end: 'bottom bottom',
+                onUpdate: (self) => {
+                    const p = self.progress; // 0 → 1
+                    zpmLayers.forEach((layer, i) => {
+                        const max = ZPM_SCALES[i] || 2.5;
+                        const s = 1 + p * (max - 1);
+                        layer.style.transform = `scale(${s})`;
+                    });
+                    // Fade header/footer out between 0–20% progress
+                    const fade = Math.max(0, Math.min(1, 1 - (p / 0.2)));
+                    zpmMeta.forEach(el => el.style.opacity = fade);
+
+                    // --- NEW: Staggered reveal of text elements as zoom reaches 80% ---
+                    if (p > 0.8) {
+                        gsap.to('.zr-reveal', {
+                            opacity: 1,
+                            y: 0,
+                            duration: 1,
+                            stagger: 0.1,
+                            ease: "power3.out",
+                            overwrite: 'auto'
+                        });
+                    } else if (p < 0.7) {
+                        gsap.to('.zr-reveal', {
+                            opacity: 0,
+                            y: 40,
+                            duration: 0.5,
+                            ease: "power2.in",
+                            overwrite: 'auto'
+                        });
+                    }
+                },
+                onLeaveBack: () => {
+                    zpmLayers.forEach(l => l.style.transform = 'scale(1)');
+                    zpmMeta.forEach(el => el.style.opacity = '1');
+                    gsap.set('.zr-reveal', { opacity: 0, y: 40 });
+                }
+            });
+        }
+
+
+        // --- ZOOM REVEAL (Single Full-Bleed Image, Zoom OUT on Scroll) ---
+        const zrSection = document.querySelector('.zoom-reveal');
+        const zrImg = document.querySelector('#zr-main-img');
+        if (zrSection && zrImg) {
+            // Image starts zoomed-in (1.4x) and zooms out to 1x
+            gsap.fromTo(zrImg,
+                { scale: 1.4 },
+                {
+                    scale: 1,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: zrSection,
+                        start: 'top top',
+                        end: 'bottom bottom',
+                        scrub: 1.5
+                    }
+                }
+            );
+
+            // Text fades in as image starts zooming out
+            gsap.fromTo(['.zr-eyebrow', '.zr-title', '.zr-subtitle'],
+                { opacity: 0, y: 20 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.5,
+                    stagger: 0.15,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: zrSection,
+                        start: 'top top',
+                        end: '15% top',
+                        scrub: 1
+                    }
+                }
+            );
+
+            // Bottom strip counter up effect
+            gsap.fromTo('.zr-bottom-strip',
+                { opacity: 0, y: 30 },
+                {
+                    opacity: 1, y: 0,
+                    duration: 0.8,
+                    ease: 'power2.out',
+                    scrollTrigger: {
+                        trigger: zrSection,
+                        start: '5% top',
+                        toggleActions: 'play none none reverse'
+                    }
+                }
+            );
+        }
+
+
+        /* Old Hero Annotations removed */
+
+        // Keep GSAP in sync with Lenis
+        gsap.registerPlugin(ScrollTrigger);
+        ScrollTrigger.normalizeScroll(true); // Stabilizes transitions and pinning
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => { lenis.raf(time * 1000) });
+        gsap.ticker.lagSmoothing(0, 0);
+
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // --- Preloader & Initial Animations ---
+        window.addEventListener('load', () => {
+            const tl = gsap.timeline();
+
+            // Initialize Marquee Images first
+            const amhTrack = document.getElementById('amh-track');
+            if (amhTrack) {
+                const demoImages = [
+                    "https://images.unsplash.com/photo-1519904981063-b0cf448d479e?w=900&auto=format&fit=crop&q=60",
+                    "https://images.unsplash.com/photo-1547234935-80c7145ec969?w=900&auto=format&fit=crop&q=60",
+                    "https://images.unsplash.com/photo-1516912481808-3406841bd33c?w=900&auto=format&fit=crop&q=60",
+                    "https://images.unsplash.com/photo-1574185741308-e6d168e4be86?w=900&auto=format&fit=crop&q=60",
+                    "https://images.unsplash.com/photo-1522163182402-834f871fd851?w=900&auto=format&fit=crop&q=60",
+                    "https://images.unsplash.com/photo-1486911278844-a81c5267e227?w=900&auto=format&fit=crop&q=60",
+                    "https://images.unsplash.com/photo-1591474200742-8e512e6f98f8?w=900&auto=format&fit=crop&q=60",
+                    "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&auto=format&fit=crop&q=60"
+                ];
+                
+                // Duplicate images for a seamless loop
+                const duplicatedImages = [...demoImages, ...demoImages];
+                
+                let htmlStr = '';
+                duplicatedImages.forEach((src, index) => {
+                    const rotate = (index % 2 === 0 ? '-2deg' : '5deg');
+                    htmlStr += `
+                        <div class="amh-marquee-item interactive" style="transform: rotate(${rotate});">
+                            <img src="${src}" alt="Showcase image ${index + 1}" />
+                        </div>
+                    `;
+                });
+                amhTrack.innerHTML = htmlStr;
+            }
+
+            // Progress bar
+            tl.to('.progress-fill', { width: '100%', duration: 1.5, ease: 'power3.inOut' })
+                // Reveal text
+                .fromTo('.preloader-text', { clipPath: 'polygon(0 100%, 100% 100%, 100% 100%, 0% 100%)' }, { clipPath: 'polygon(0 0%, 100% 0%, 100% 100%, 0% 100%)', duration: 1, ease: 'power3.out' }, "-=0.5")
+                // Hold for a moment
+                .to('.preloader', { yPercent: -100, duration: 1, ease: 'power4.inOut', delay: 0.5 })
+                // Show body
+                .set('body', { opacity: 1 }, "-=1")
+                // Bring down Navbar
+                .fromTo('.navbar', { 
+                    y: -100, 
+                    opacity: 0,
+                }, { 
+                    y: 0,
+                    opacity: 1,
+                    duration: 1.2, 
+                    ease: "power4.out" 
+                }, "-=0.5")
+                .add(() => {
+                    // Ensure Lucide icons are refreshed after preloader reveal
+                    if (window.lucide) lucide.createIcons();
+                }, "-=0.5")
+                // Animated Marquee Hero Element Reveals
+                .to(".amh-tagline", { opacity: 1, y: 0, duration: 0.8, ease: "back.out(1.7)" }, "-=0.8")
+                .to(".amh-title-word", { opacity: 1, y: 0, duration: 0.8, stagger: 0.1, ease: "back.out(1.7)" }, "-=0.7")
+                .to(".amh-description", { opacity: 1, y: 0, duration: 0.8, ease: "back.out(1.7)" }, "-=0.7")
+                .to(".amh-btn-wrapper", { opacity: 1, y: 0, duration: 0.8, ease: "back.out(1.7)" }, "-=0.7");
+
+            // Fail-safe: Reveal body and navbar if preloader stalls
+            setTimeout(() => {
+                const preloader = document.querySelector('.preloader');
+                if (preloader && gsap.getProperty(preloader, "yPercent") !== -100) {
+                    gsap.to('.preloader', { yPercent: -100, duration: 1, ease: 'power4.inOut' });
+                    gsap.set('body', { opacity: 1 });
+                    gsap.to('.navbar', { opacity: 1, y: 0, duration: 1 });
+                }
+            }, 5000);
+        });
+
+        // --- Section Reveals ---
+        const revealUps = document.querySelectorAll('.reveal-up');
+        revealUps.forEach(el => {
+            ScrollTrigger.create({
+                trigger: el,
+                start: "top 85%",
+                onEnter: () => el.classList.add('is-visible')
+            });
+        });
+
+        // Consolidating Hero Title Logic
+        const heroTitle = document.querySelector('.hero-geo-title');
+        if (heroTitle) {
+            heroTitle.style.opacity = '1'; // Ensure parent is visible
+        }
+
+        // --- Interactivity & Reveal (Magnetic etc already handled) ---
+
+
+        // 1. Hover 3D Tilt & Glow for Bento Items
+        const bentoInteractives = document.querySelectorAll('.bento-item.interactive');
+        bentoInteractives.forEach(item => {
+            const imgWrap = item.querySelector('img'); // or a wrapper if available
+            const glow = item.querySelector('.gallery-card-glow');
+
+            item.addEventListener('mousemove', (e) => {
+                const rect = item.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                // Update Glow Position
+                if (glow) {
+                    gsap.to(glow, { x: x, y: y, duration: 0.1 });
+                }
+
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -5; // max 5 deg
+                const rotateY = ((x - centerX) / centerX) * 5;
+
+                // Tilt the whole item slightly
+                gsap.to(item, {
+                    rotationX: rotateX,
+                    rotationY: rotateY,
+                    transformPerspective: 1000,
+                    duration: 0.5,
+                    ease: "power2.out"
+                });
+
+                // Parallax the image inside slightly
+                if (imgWrap) {
+                    gsap.to(imgWrap, {
+                        x: rotateY * 2,
+                        y: rotateX * -2,
+                        duration: 0.5,
+                        ease: "power2.out"
+                    });
+                }
+            });
+            item.addEventListener('mouseleave', () => {
+                gsap.to(item, { rotationX: 0, rotationY: 0, duration: 0.8, ease: "power2.out" });
+                if (imgWrap) {
+                    gsap.to(imgWrap, { x: 0, y: 0, duration: 0.8, ease: "power2.out" });
+                }
+            });
+        });
+
+        // 2. Scroll Expansion Animation & Interaction
+        const expandCenter = document.querySelector('.scroll-expand-center');
+        const expandBg = document.querySelector('.scroll-expand-bg');
+        const word1 = document.querySelector('.scroll-expand-word-1');
+        const word2 = document.querySelector('.scroll-expand-word-2');
+        const mediaOverlay = document.querySelector('.scroll-expand-media-overlay');
+        const videoOverlay = document.getElementById('video-overlay');
+        const playerContainer = document.getElementById('player-container');
+        let playerInjected = false;
+
+        // Apply will-change to elements that will be animated or pinned
+        gsap.set('.scroll-expand-trigger', { willChange: 'transform' });
+        gsap.set(expandCenter, { willChange: 'transform, width, height' });
+        gsap.set(word1, { willChange: 'transform' });
+        gsap.set(word2, { willChange: 'transform' });
+        gsap.set(expandBg, { willChange: 'opacity' });
+        gsap.set(mediaOverlay, { willChange: 'background-color' });
+
+
+        const injectPlayer = () => {
+            if (playerInjected) return;
+            const origin = window.location.origin;
+            // Using the user-provided iframe structure + origin for localhost stability
+            const iframe = document.createElement('iframe');
+            iframe.width = "100%";
+            iframe.height = "100%";
+            iframe.src = `https://www.youtube.com/embed/C1x1Vix17Y8?si=lz0Rn0LCE_lXuPLk&autoplay=1&mute=1&loop=1&playlist=C1x1Vix17Y8&controls=0&modestbranding=1&origin=${origin}`;
+            iframe.title = "YouTube video player";
+            iframe.frameBorder = "0";
+            iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+            iframe.referrerPolicy = "strict-origin-when-cross-origin";
+            iframe.className = "scroll-expand-media";
+            iframe.allowFullscreen = true;
+            playerContainer.appendChild(iframe);
+            playerInjected = true;
+            gsap.to(videoOverlay, { opacity: 0, pointerEvents: 'none', duration: 0.6 });
+
+            // Refresh ScrollTrigger as the new iframe might change layout slightly
+            setTimeout(() => {
+                ScrollTrigger.refresh();
+            }, 100);
+        };
+
+        if (videoOverlay) {
+            videoOverlay.addEventListener('click', injectPlayer);
+        }
+
+        gsap.timeline({
+            scrollTrigger: {
+                trigger: '.scroll-expand-trigger',
+                start: 'top top',
+                end: 'bottom+=1000 top',
+                pin: true,
+                scrub: 1,
+                anticipatePin: 1,
+                pinSpacing: true
+            }
+        })
+            .to(expandCenter, { width: '95vw', height: '85vh', ease: 'none' }, 0)
+            .to(word1, { x: -window.innerWidth * 0.25, ease: 'none' }, 0)
+            .to(word2, { x: window.innerWidth * 0.25, ease: 'none' }, 0)
+            .to(expandBg, { opacity: 0, ease: 'none' }, 0)
+            .to(mediaOverlay, { backgroundColor: 'rgba(0,0,0,0.1)', ease: 'none' }, 0);
+
+
+        // Baseline Floating for Mesh Blobs
+        gsap.to('#blob-1', {
+            x: '+=30', y: '+=50', duration: 10, repeat: -1, yoyo: true, ease: 'sine.inOut'
+        });
+        gsap.to('#blob-2', {
+            x: '-=50', y: '-=30', duration: 12, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 1
+        });
+
+        // 3. Image Reveal (Masking)
+        const imgReveals = document.querySelectorAll('.img-reveal');
+        imgReveals.forEach(container => {
+            // initial hidden mask
+            gsap.set(container, { clipPath: 'polygon(0 100%, 100% 100%, 100% 100%, 0% 100%)' });
+            gsap.to(container, {
+                clipPath: 'polygon(0 0%, 100% 0%, 100% 100%, 0% 100%)',
+                duration: 1.5,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: container,
+                    start: 'top 80%',
+                }
+            });
+
+            // Parallax within the revealed image
+            const img = container.querySelector('img');
+            gsap.to(img, {
+                yPercent: 30, // Increased for a more noticeable cinematic effect
+                ease: "none",
+                force3D: true,
+                scrollTrigger: {
+                    trigger: container,
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: true
+                }
+            });
+        });
+
+        // 3.1 WatermarkParallax
+        const watermarks = document.querySelectorAll('.parallax-section-watermark');
+        watermarks.forEach(wm => {
+            gsap.to(wm, {
+                x: -150,
+                opacity: 0.5,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: wm.parentElement,
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: true
+                }
+            });
+        });
+
+        // 4. Parallax Section Text Pinning
+        const parallaxSection = document.querySelector('.parallax-section');
+        const parallaxText = document.querySelector('.parallax-text');
+        if (parallaxSection && parallaxText) {
+            ScrollTrigger.create({
+                trigger: parallaxSection,
+                start: "top 20%",
+                end: "bottom 80%",
+                pin: parallaxText,
+                pinSpacing: false
+            });
+        }
+
+        // 5. Line by Line Text Reveal Utility
+        const wrapLines = (element) => {
+            const words = element.innerText.split(' ');
+            element.innerHTML = '';
+            words.forEach(word => {
+                const wordSpan = document.createElement('span');
+                wordSpan.style.display = 'inline-block';
+                wordSpan.style.overflow = 'hidden';
+                wordSpan.style.verticalAlign = 'top';
+
+                const innerSpan = document.createElement('span');
+                innerSpan.style.display = 'inline-block';
+                innerSpan.style.transform = 'translateY(100%)';
+                innerSpan.classList.add('reveal-word');
+                innerSpan.innerText = word + '\u00A0';
+
+                wordSpan.appendChild(innerSpan);
+                element.appendChild(wordSpan);
+            });
+            return element.querySelectorAll('.reveal-word');
+        };
+
+        // Apply text reveal to testimonials
+        const quote = document.querySelector('.testimonial-quote');
+        if(quote) {
+            const wordsContainers = wrapLines(quote);
+            gsap.to(wordsContainers, {
+                y: '0%',
+                duration: 1,
+                stagger: 0.05,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '.testimonial-card',
+                    start: 'top 80%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+        }
+
+        // 6. Voyage Cycle Horizontal Scroll / Stagger
+        const processGrid = document.querySelector('.process-grid');
+        if (processGrid) {
+            // If it exists (Wait, bento-grid is used here)
+        }
+        
+        // Let's fade up bento-items with deep stagger
+        const bentoItemsVoyage = document.querySelectorAll('.voyage-process .bento-item');
+        if (bentoItemsVoyage.length) {
+            gsap.fromTo(bentoItemsVoyage, 
+                { opacity: 0, y: 50, scale: 0.95 }, 
+                { 
+                    opacity: 1, y: 0, scale: 1, 
+                    duration: 1, 
+                    stagger: 0.15, 
+                    ease: 'expo.out',
+                    scrollTrigger: {
+                        trigger: '.voyage-process',
+                        start: 'top 70%'
+                    }
+                }
+            );
+        }
+
+        // 7. Footer Massive Reveal
+        const footerTitle = document.querySelector('.footer-logo');
+        if (footerTitle) {
+            gsap.fromTo(footerTitle, 
+                { opacity: 0, scale: 0.8, y: 30 },
+                {
+                    opacity: 1, scale: 1, y: 0,
+                    duration: 1.5,
+                    ease: 'elastic.out(1, 0.5)',
+                    scrollTrigger: {
+                        trigger: '.footer',
+                        start: 'top 90%'
+                    }
+                }
+            );
+        }
+
+        // Bento grid items already handled in the reveal-up or bentoItems stagger logic
+
+
+
+    </script>
+</body>
+
+</html>

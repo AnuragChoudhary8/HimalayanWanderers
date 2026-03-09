@@ -1,0 +1,16 @@
+{
+  "name": "himalayan-wanderers",
+  "version": "1.0.0",
+  "description": "Aurum — Bespoke Travel Collections Platform",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"cd server && npm run dev\" \"cd client && npm run dev\"",
+    "install:all": "cd server && npm install && cd ../client && npm install",
+    "seed": "cd server && npm run seed",
+    "build": "cd client && npm run build",
+    "start": "cd server && npm start"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
